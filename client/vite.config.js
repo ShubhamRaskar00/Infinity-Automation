@@ -14,8 +14,16 @@ export default defineConfig(({ mode }) => ({
   server: {
     fs: { allow: [".."] },
     proxy: {
-      "/api": "https://infinity-automation.onrender.com",
-      "/uploads": "https://infinity-automation.onrender.com",
+      "/api": {
+        target: "https://infinity-automation.onrender.com",
+        changeOrigin: true,
+        secure: true,
+      },
+      "/uploads": {
+        target: "https://infinity-automation.onrender.com",
+        changeOrigin: true,
+        secure: true,
+      },
     },
   },
 }));

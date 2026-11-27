@@ -1,0 +1,169 @@
+{
+  "company": {
+    "name": "Infinity Automation",
+    "tagline": "Automate • Innovate • Elevate",
+    "phone": "+91 84089 08408",
+    "phoneDisplay": "084089 08408",
+    "whatsapp": "918408908408",
+    "email": "",
+    "address": "",
+    "hours": "Mon – Sat, 9:30 AM – 7:00 PM",
+    "mapUrl": "https://share.google/fSYcdQQq65l0BvZJe",
+    "youtubeChannel": "",
+    "instagram": "",
+    "linkedin": ""
+  },
+  "hero": {
+    "eyebrow": "Industrial control panels & automation",
+    "title": "Panels built to run your plant",
+    "rotatingWords": ["PLC Control Panels", "MCC Panels", "PCC Panels", "VFD Drive Panels", "Industrial Electronics"],
+    "subtitle": "Infinity Automation designs, wires and commissions control panels for factories and process plants, and supplies the industrial electronic material that goes inside them.",
+    "primaryCta": "Get a quote",
+    "secondaryCta": "See our panels"
+  },
+  "stats": [
+    { "value": 415, "suffix": " V", "label": "Three-phase LT panel systems" },
+    { "value": 50, "suffix": " Hz", "label": "Indian grid standard builds" },
+    { "value": 55, "prefix": "IP", "suffix": "", "label": "Enclosure protection on request" },
+    { "value": 100, "suffix": "%", "label": "Panels tested before dispatch" }
+  ],
+  "about": {
+    "heading": "Engineering that keeps machines running",
+    "story": "Infinity Automation was started to give manufacturers one dependable partner for their electrical control systems. We take a panel from the first site visit and load calculation through fabrication, wiring, testing and commissioning, then stay on call when the plant needs us.",
+    "scrollStatement": "Every panel we build is wired to drawing, labelled terminal by terminal, and tested under power before it reaches your shop floor.",
+    "mission": "Deliver safe, well-documented control panels that operators trust and maintenance teams can service easily.",
+    "vision": "Become the first call for industrial automation in our region, known for clean wiring and fast support.",
+    "values": [
+      { "title": "Safety first", "text": "Proper cable sizing, segregation and protection devices on every feeder." },
+      { "title": "Clean wiring", "text": "Ferruled, labelled and routed in trunking so faults are quick to trace." },
+      { "title": "Honest timelines", "text": "Clear BOMs, realistic delivery dates and regular updates." },
+      { "title": "After-sales support", "text": "On-site visits for breakdowns, upgrades and preventive maintenance." }
+    ],
+    "founder": {
+      "name": "Abhi Raskar",
+      "role": "Founder, Infinity Automation",
+      "bio": "Abhi leads design, engineering and customer support at Infinity Automation. He works directly with plant owners and maintenance heads to turn process requirements into panels that are simple to operate and easy to maintain.",
+      "quote": "A good panel is one the operator never has to think about.",
+      "photo": ""
+    }
+  },
+  "products": [
+    {
+      "id": "plc-panel",
+      "name": "PLC Control Panel",
+      "category": "Control Panels",
+      "art": "plc",
+      "image": "",
+      "summary": "Programmable logic control panels with HMI for machine and process automation.",
+      "description": "Custom PLC panels built around the controller of your choice, with HMI touch screens, I/O wiring, relay interfacing, SMPS power supplies and communication ports for SCADA integration.",
+      "specs": ["PLC + HMI integration", "Digital & analog I/O", "Modbus / Ethernet comms", "Powder-coated CRCA enclosure"],
+      "featured": true
+    },
+    {
+      "id": "mcc-panel",
+      "name": "MCC Panel",
+      "category": "Control Panels",
+      "art": "mcc",
+      "image": "",
+      "summary": "Motor Control Centre panels for running and protecting multiple motors.",
+      "description": "MCC panels with DOL, star-delta and soft-starter feeders, overload protection, metering and indication for each motor, arranged for easy maintenance and expansion.",
+      "specs": ["DOL / Star-Delta feeders", "Motor protection relays", "Ammeter & indication per feeder", "Fixed or drawout modules"],
+      "featured": true
+    },
+    {
+      "id": "pcc-panel",
+      "name": "PCC Panel",
+      "category": "Control Panels",
+      "art": "pcc",
+      "image": "",
+      "summary": "Power Control Centre panels for main LT power distribution.",
+      "description": "PCC panels that take incoming power from the transformer or DG and distribute it to MCCs, lighting and process loads, with ACB/MCCB incomers, busbar chambers and multifunction metering.",
+      "specs": ["ACB / MCCB incomers", "Copper or aluminium busbars", "Multifunction meters", "DG / mains changeover"],
+      "featured": true
+    },
+    {
+      "id": "vfd-panel",
+      "name": "VFD Drive Panel",
+      "category": "Control Panels",
+      "art": "vfd",
+      "image": "",
+      "summary": "Variable frequency drive panels for speed control and energy saving.",
+      "description": "Drive panels for pumps, fans, conveyors and process machines, with line reactors, cooling fans, bypass arrangements and PLC or potentiometer speed reference.",
+      "specs": ["AC drive integration", "Forced ventilation", "Bypass & interlocks", "Remote speed control"],
+      "featured": false
+    },
+    {
+      "id": "apfc-panel",
+      "name": "APFC Panel",
+      "category": "Control Panels",
+      "art": "apfc",
+      "image": "",
+      "summary": "Automatic power factor correction to cut reactive power penalties.",
+      "description": "APFC panels with relay-controlled capacitor banks and contactors that keep plant power factor close to unity and reduce electricity bill penalties.",
+      "specs": ["APFC relay control", "Capacitor duty contactors", "Detuned reactor option", "Step-wise switching"],
+      "featured": false
+    },
+    {
+      "id": "electronic-material",
+      "name": "Industrial Electronic Material",
+      "category": "Industrial Electronics",
+      "art": "material",
+      "image": "",
+      "summary": "Automation components and switchgear supplied for new builds and spares.",
+      "description": "We supply the components that go into control panels: PLCs, HMIs, drives, contactors, relays, MCBs and MCCBs, SMPS, sensors, terminals, cables and panel accessories.",
+      "specs": ["PLC, HMI & VFD", "Switchgear & relays", "Sensors & SMPS", "Cables, lugs & accessories"],
+      "featured": true
+    }
+  ],
+  "services": [
+    {
+      "id": "site-visit",
+      "title": "On-Site Technical Visit",
+      "icon": "visit",
+      "text": "Our engineer comes to your plant to survey the requirement, diagnose breakdowns or check existing panels, then gives a clear report and estimate."
+    },
+    {
+      "id": "design",
+      "title": "Panel Design & Engineering",
+      "icon": "design",
+      "text": "Load calculations, single-line diagrams, GA drawings and a complete bill of materials prepared before fabrication starts."
+    },
+    {
+      "id": "programming",
+      "title": "PLC & HMI Programming",
+      "icon": "code",
+      "text": "Logic development, HMI screens, alarms and interlocks written for your process, with documentation for your team."
+    },
+    {
+      "id": "commissioning",
+      "title": "Installation & Commissioning",
+      "icon": "bolt",
+      "text": "Cable laying, termination, loop checks and trial runs at site until the system runs to specification."
+    },
+    {
+      "id": "retrofit",
+      "title": "Retrofit & Upgrades",
+      "icon": "retrofit",
+      "text": "Replace relay logic with PLCs, add drives to old machines, or upgrade obsolete components without rebuilding the whole panel."
+    },
+    {
+      "id": "support",
+      "title": "Maintenance & Breakdown Support",
+      "icon": "support",
+      "text": "Preventive maintenance visits, thermal checks and fast breakdown response to keep downtime low."
+    }
+  ],
+  "process": [
+    { "title": "Site survey", "text": "We visit, understand the process and note loads, space and cable routes." },
+    { "title": "Design & BOM", "text": "Drawings and a component list are shared for your approval." },
+    { "title": "Fabrication & wiring", "text": "Enclosure built and wired to drawing with labelled ferrules." },
+    { "title": "Factory testing", "text": "Insulation, continuity and live function tests before dispatch." },
+    { "title": "Commissioning", "text": "Installed and started up at your site with your operators." },
+    { "title": "Ongoing support", "text": "Visits for maintenance, changes and breakdowns." }
+  ],
+  "industries": ["Pharmaceuticals", "Food & Beverage", "Water & Wastewater", "Plastics & Packaging", "Textiles", "Steel & Fabrication", "Automotive Components", "Chemicals", "Cold Storage", "Agro Processing"],
+  "videos": [
+    { "id": "v1", "url": "https://www.youtube.com/shorts/3zmjMMWOZA0", "title": "Infinity Automation on YouTube" }
+  ],
+  "gallery": []
+}

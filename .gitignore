@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+client/dist-preview/
+server/.env
+server/data/*.json
+server/uploads/*
+!server/uploads/.gitkeep
+!server/data/.gitkeep

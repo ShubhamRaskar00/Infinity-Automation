@@ -36,11 +36,17 @@ const ls = {
 };
 
 async function call(path, opts = {}) {
-  const res = await fetch(BASE + path, {
+  let res;
+  try {
+    res = await fetch(BASE + path, {
     credentials: 'include',
     ...opts,
     headers: opts.body instanceof FormData ? opts.headers : { 'Content-Type': 'application/json', ...(opts.headers || {}) },
-  });
+    });
+  } catch (e) {
+    if (e.name === 'AbortError') throw e;
+    throw new Error('Cannot reach the server. It may be starting up, so wait about a minute and try again.');
+  }
   let data = null;
   try {
     data = await res.json();
@@ -55,19 +61,29 @@ async function call(path, opts = {}) {
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
+// The live site never falls back to demo mode. If the API is asleep
+// (Render free tier takes up to ~60 s to wake), we wait and retry, and the
+// page shows the default content meanwhile.
 export async function getContent() {
-  if (!demo) {
+  if (demo) return { ...clone(DEFAULTS), ...ls.get(LS_CONTENT, {}) };
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 4000);
+      const t = setTimeout(() => ctrl.abort(), 70000);
       const data = await call('/content', { signal: ctrl.signal });
       clearTimeout(t);
       return data;
-    } catch {
-      demo = true;
+    } catch (e) {
+      console.warn('Content API not reachable yet:', e.message);
+      await new Promise((r) => setTimeout(r, 3000));
     }
   }
-  return { ...clone(DEFAULTS), ...ls.get(LS_CONTENT, {}) };
+  return null; // caller keeps showing defaults
+}
+
+// Ping early so a sleeping server starts waking while the page loads.
+export function wakeServer() {
+  if (!demo) fetch(BASE + '/health', { credentials: 'include' }).catch(() => {});
 }
 
 export async function saveContent(content) {

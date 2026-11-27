@@ -16,8 +16,10 @@ import { readJSON, writeJSON } from './lib/store.js';
 import { shapeLike, cleanString, extraTemplates } from './lib/sanitize.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.join(__dirname, 'data');
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
+// On Render, mount a persistent disk (e.g. at /var/data) and set DATA_DIR=/var/data,
+// otherwise content, password and uploads are wiped on every restart/redeploy.
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, 'data');
+const UPLOAD_DIR = process.env.DATA_DIR ? path.join(DATA_DIR, 'uploads') : path.join(__dirname, 'uploads');
 const CONTENT_FILE = path.join(DATA_DIR, 'content.json');
 const AUTH_FILE = path.join(DATA_DIR, 'auth.json');
 const MSG_FILE = path.join(DATA_DIR, 'messages.json');
@@ -69,7 +71,10 @@ function getContent() {
 // ---------- App ----------
 const app = express();
 app.disable('x-powered-by');
-app.set('trust proxy', process.env.TRUST_PROXY === '1' ? 1 : false);
+// Number of proxies in front of the app. Render alone = 1; Vercel rewrite → Render = 2.
+// Needed so rate limits count real visitor IPs instead of the proxy's IP.
+const hops = parseInt(process.env.TRUST_PROXY || '0', 10);
+app.set('trust proxy', Number.isFinite(hops) && hops > 0 ? hops : false);
 
 app.use(
   helmet({

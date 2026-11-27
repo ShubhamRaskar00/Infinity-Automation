@@ -4,7 +4,7 @@ import { useRevealAll } from './components/Interactive.jsx';
 import Home from './pages/Home.jsx';
 import { About, Products, ProductDetail, Services, Contact } from './pages/Pages.jsx';
 import Admin from './pages/Admin.jsx';
-import { getContent } from './lib/api.js';
+import { getContent, wakeServer } from './lib/api.js';
 import DEFAULTS from '../../shared/default-content.json';
 
 // Hash routes (#about, #product-plc-panel) work on any static host and in previews.
@@ -29,7 +29,8 @@ export default function App() {
   const [theme, setTheme] = useState(initialTheme);
 
   useEffect(() => {
-    getContent().then(setContent);
+    wakeServer();
+    getContent().then((c) => c && setContent(c));
     const onHash = () => {
       setRoute(readRoute());
       window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });

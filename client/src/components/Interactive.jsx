@@ -138,7 +138,7 @@ export function SplitHeading({ text = '', as: Tag = 'h2', className = '' }) {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          el.classList.add('play');
+          el.classList.add('split-on');
           io.disconnect();
         }
       },

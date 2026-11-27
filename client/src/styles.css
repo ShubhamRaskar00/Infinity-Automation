@@ -277,7 +277,7 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* split heading letters */
 .split .w { display: inline-block; white-space: nowrap; }
 .split .ch { display: inline-block; }
-.split.play .ch { animation: rise 0.7s var(--d) cubic-bezier(.2,.8,.2,1) both; }
+.split.split-on .ch { animation: rise 0.7s var(--d) cubic-bezier(.2,.8,.2,1) both; }
 @keyframes rise { from { transform: translateY(0.6em) rotate(6deg); opacity: 0.1; } }
 
 /* ---------- products ---------- */

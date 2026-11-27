@@ -13,7 +13,7 @@ function PageHero({ eyebrow, title, text, art }) {
       <div className="wrap page-hero-inner">
         <div>
           <span className="eyebrow">{eyebrow}</span>
-          {/* <SplitHeading as="h1" text={title} /> */}
+          <SplitHeading as="h1" text={title} />
           {text && <p>{text}</p>}
         </div>
         {art && (

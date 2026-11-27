@@ -63,6 +63,35 @@ over HTTPS in production.
 Keep `server/data/` and `server/uploads/` on persistent storage, because they hold
 your content, messages and uploaded photos. Back them up.
 
+## Deploy: frontend on Vercel + backend on Render
+
+The frontend talks to the backend through a **Vercel rewrite**, so the browser
+only ever sees `infinityautomation.tech`. This keeps the secure login cookie
+working; browsers block cookies set by a different domain such as onrender.com.
+
+### Render (backend)
+- New → Web Service → your repo
+- Root Directory: `server` · Build: `npm install` · Start: `npm start`
+- Environment variables:
+  - `NODE_ENV=production`
+  - `JWT_SECRET=` long random string
+  - `ADMIN_PASSWORD=` your password (first run only)
+  - `CLIENT_ORIGIN=https://www.infinityautomation.tech,https://infinityautomation.tech`
+  - `TRUST_PROXY=2`
+  - `DATA_DIR=/var/data`
+- Add a **Disk** (Settings → Disks), mount path `/var/data`, 1 GB.
+  Without a disk, Render wipes your edits, password and photos on every restart.
+  Disks need a paid instance (Starter).
+- Check `https://YOUR-RENDER-APP.onrender.com/api/health` returns `{"ok":true}`.
+
+### Vercel (frontend)
+- Root Directory: `client` · Framework: Vite · Output: `dist`
+- Edit `client/vercel.json` and replace `YOUR-RENDER-APP.onrender.com`
+  with your real Render address (both lines), then push.
+- Do **not** set `VITE_API_URL`. Leave it empty so requests go through `/api`.
+  If you added it earlier, delete it and redeploy.
+- Check `https://www.infinityautomation.tech/api/health` returns `{"ok":true}`.
+
 ## 3. Using the admin panel
 
 | Tab | What you can change |
